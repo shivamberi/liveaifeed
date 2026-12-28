@@ -1,0 +1,694 @@
+{
+ "name": "South Side Training Club top, in four colours",
+ "worker": "host.py",
+ "voice": "voice/face_front.wav",
+ "start": "grey",
+ "film": {
+  "file": "media/filmed/me.mp4",
+  "reel": {
+   "from": 2,
+   "to": 23.4,
+   "home": 80,
+   "rest": [
+    68,
+    112
+   ],
+   "calm": 87,
+   "joins": [
+    [
+     111,
+     81
+    ],
+    [
+     98,
+     77
+    ],
+    [
+     123,
+     236
+    ],
+    [
+     36,
+     243
+    ],
+    [
+     41,
+     380
+    ],
+    [
+     122,
+     270
+    ],
+    [
+     120,
+     372
+    ],
+    [
+     39,
+     515
+    ],
+    [
+     243,
+     36
+    ],
+    [
+     267,
+     37
+    ],
+    [
+     380,
+     41
+    ],
+    [
+     515,
+     39
+    ],
+    [
+     504,
+     39
+    ],
+    [
+     293,
+     40
+    ],
+    [
+     502,
+     372
+    ],
+    [
+     374,
+     293
+    ],
+    [
+     236,
+     123
+    ],
+    [
+     268,
+     247
+    ],
+    [
+     521,
+     500
+    ],
+    [
+     365,
+     344
+    ]
+   ]
+  },
+  "turn": {
+   "enter": [
+    121,
+    2
+   ],
+   "up": [
+    23,
+    39.6
+   ],
+   "near": [
+    39.6,
+    41
+   ],
+   "down": [
+    0,
+    2.4
+   ],
+   "say": [
+    [
+     2,
+     "Give me a second, let me stand up."
+    ],
+    [
+     7.4,
+     "I'll just move this bench out of the way."
+    ],
+    [
+     10.6,
+     "Here's the side."
+    ],
+    [
+     12.8,
+     "And the back. It's plain."
+    ],
+    [
+     15.6,
+     "And that's the front again."
+    ],
+    [
+     20.2,
+     "Alright, I'm back. Thanks for waiting."
+    ]
+   ],
+   "cut": 14,
+   "sitFrom": 3,
+   "match": [
+    [
+     1.55,
+     0.19,
+     39.52
+    ],
+    [
+     -0.19,
+     1.55,
+     -598.47
+    ]
+   ]
+  },
+  "track": {
+   "shirt_a": {
+    "frames": [
+     0,
+     111
+    ],
+    "back": true,
+    "points": [
+     [
+      340,
+      750,
+      1
+     ],
+     [
+      340,
+      1050,
+      1
+     ],
+     [
+      230,
+      950,
+      1
+     ],
+     [
+      470,
+      950,
+      1
+     ],
+     [
+      340,
+      600,
+      0
+     ],
+     [
+      120,
+      900,
+      0
+     ],
+     [
+      340,
+      1230,
+      0
+     ]
+    ]
+   },
+   "shirt_b": {
+    "frames": [
+     110,
+     1025
+    ],
+    "points": [
+     [
+      340,
+      750,
+      1
+     ],
+     [
+      340,
+      1050,
+      1
+     ],
+     [
+      230,
+      950,
+      1
+     ],
+     [
+      470,
+      950,
+      1
+     ],
+     [
+      340,
+      600,
+      0
+     ],
+     [
+      120,
+      900,
+      0
+     ],
+     [
+      340,
+      1230,
+      0
+     ]
+    ]
+   },
+   "person_a": {
+    "frames": [
+     575,
+     626
+    ],
+    "back": true,
+    "points": [
+     [
+      417,
+      156,
+      1
+     ],
+     [
+      391,
+      470,
+      1
+     ],
+     [
+      340,
+      990,
+      1
+     ],
+     [
+      156,
+      572,
+      1
+     ],
+     [
+      52,
+      313,
+      0
+     ]
+    ]
+   },
+   "person_b": {
+    "frames": [
+     625,
+     700
+    ],
+    "points": [
+     [
+      417,
+      156,
+      1
+     ],
+     [
+      391,
+      470,
+      1
+     ],
+     [
+      340,
+      990,
+      1
+     ],
+     [
+      156,
+      572,
+      1
+     ],
+     [
+      52,
+      313,
+      0
+     ]
+    ]
+   },
+   "person_c": {
+    "frames": [
+     699,
+     801
+    ],
+    "back": true,
+    "points": [
+     [
+      380,
+      190,
+      1
+     ],
+     [
+      400,
+      640,
+      1
+     ],
+     [
+      210,
+      700,
+      1
+     ],
+     [
+      600,
+      650,
+      1
+     ],
+     [
+      380,
+      980,
+      1
+     ],
+     [
+      400,
+      1190,
+      1
+     ],
+     [
+      560,
+      1190,
+      1
+     ],
+     [
+      80,
+      600,
+      0
+     ],
+     [
+      200,
+      1180,
+      0
+     ]
+    ]
+   },
+   "person_d": {
+    "frames": [
+     800,
+     915
+    ],
+    "points": [
+     [
+      380,
+      190,
+      1
+     ],
+     [
+      400,
+      640,
+      1
+     ],
+     [
+      210,
+      700,
+      1
+     ],
+     [
+      600,
+      650,
+      1
+     ],
+     [
+      380,
+      980,
+      1
+     ],
+     [
+      400,
+      1190,
+      1
+     ],
+     [
+      560,
+      1190,
+      1
+     ],
+     [
+      80,
+      600,
+      0
+     ],
+     [
+      200,
+      1180,
+      0
+     ]
+    ]
+   }
+  },
+  "print": {
+   "from": 110,
+   "boxes": [
+    [
+     180,
+     765,
+     500,
+     892
+    ],
+    [
+     225,
+     885,
+     445,
+     975
+    ]
+   ],
+   "seated": [
+    22,
+    585
+   ],
+   "hidden": [
+    [
+     648,
+     702
+    ],
+    [
+     842,
+     890
+    ]
+   ],
+   "pulled": [
+    [
+     232,
+     268
+    ]
+   ]
+  },
+  "empty": {
+   "ledge": 795
+  },
+  "change": {
+   "leave": 645,
+   "away": 2.4,
+   "say": [
+    [
+     0.1,
+     "Just getting the {top} one on."
+    ],
+    [
+     2.9,
+     "Okay, here it is."
+    ]
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "Hey everyone, welcome in. I'm at the gym today, so we're keeping it simple. One sleeveless top, and I've got it in four colours. Grey, red, blue and green."
+  },
+  {
+   "say": "I'm starting with the grey one. It's a light, creamy grey, and right across the chest it says South Side Training Club, in these big, faded college letters. I really like that they look a little worn in."
+  },
+  {
+   "say": "The fit is loose. You can see it isn't tight around my chest or my stomach, it just hangs. And the armholes are open, so nothing gets in the way when I lift my arms. Okay, let me get up, so you can see the back as well."
+  },
+  {
+   "move": "turn_grey"
+  },
+  {
+   "say": "So that's the back. Plain, all the print is on the front. Alright, let's try some colour. I'll go and put the red one on, give me a moment."
+  },
+  {
+   "move": "grey_red"
+  },
+  {
+   "say": "So this is the red. It's a deep, dark red, and the letters are cream on this one, so they really stand out. It's a completely different mood from the grey, much louder."
+  },
+  {
+   "say": "I've still got the same brown shorts on, and I think the red works with them, because they're both warm colours. If you want to see the back of this one, just type it in the chat."
+  },
+  {
+   "say": "Let's keep going. The blue one is next, so I'll go and swap this over."
+  },
+  {
+   "move": "red_blue"
+  },
+  {
+   "say": "And here's the blue. It's a strong, dark blue, with the same cream letters. For me this is the easy one, because blue goes with nearly everything."
+  },
+  {
+   "say": "It's the same loose cut as the others, so it moves the same way. The colour is the only thing that changes. One more to go, let me get the green."
+  },
+  {
+   "move": "blue_green"
+  },
+  {
+   "say": "Okay, the green. It's a soft, calm green, a bit like a forest. With the brown shorts it looks quite outdoorsy, and I didn't expect to like that as much as I do."
+  },
+  {
+   "say": "So that's all four. If you want to see one of them again, tell me the colour in the chat, and I'll go and put it on. And if you've got a question, just ask. If I don't know something, I'll tell you that I don't know."
+  },
+  {
+   "say": "I'll go back to the grey one now, and we'll take it from the top."
+  },
+  {
+   "move": "green_grey"
+  }
+ ],
+ "fillers": [],
+ "look": [
+  "The top: a sleeveless top (a tank top), here in four colours: light creamy grey, deep red, dark blue and soft green. You wear one at a time. RIGHT NOW below says which one is on.",
+  "On the front: SOUTH SIDE TRAINING CLUB, in faded dark letters on the grey one and in cream letters on the red, blue and green ones. The back is completely plain.",
+  "The fit is loose and hangs straight, with open armholes. All four have the same cut.",
+  "Shorts: brown.",
+  "You also wear glasses, white earbuds and a light blue band on your left wrist.",
+  "You: a man with short dark hair and a short beard, sitting on a bench in a gym. Behind you are a squat rack and big windows."
+ ],
+ "facts": [
+  "The fit is loose. It isn't tight anywhere, and arms move freely because the armholes are open.",
+  "The only clothes here are this top in grey, red, blue and green. No other colours, and nothing else to try on.",
+  "You can go and change into any of the four colours.",
+  "You do not know the price, brand, size, fabric or material, how to wash it, or where it was bought.",
+  "You can stand up and turn all the way around, so viewers see the side and the back.",
+  "If asked: this show is AI-generated. The host is a digital version of a real person.",
+  "About the glasses, earbuds and wristband you know only that you are wearing them.",
+  "If asked whether the colours are real: the grey one was really filmed, and the red, blue and green versions were made with AI."
+ ],
+ "host": {
+  "thing": "THE TOP",
+  "actions": {
+   "turn": "stand up and turn all the way around, which shows the side and the back",
+   "none": "just talk",
+   "skip": ""
+  },
+  "rules": [
+   "First work out which item the comment is about: the top, the shorts, the glasses, the earbuds, the wristband or the gym. Answer about THAT item only. Viewers may call the top a shirt, t-shirt, tank, vest or thing.",
+   "RIGHT NOW says which colour is on. If asked about the colour or 'this one', answer about that colour only.",
+   "To change into another of the four colours, use its wear action and say you'll go and put it on. 'The first one' is the grey one. If that colour is already on, say you're already wearing it, with action none.",
+   "Any other colour or piece of clothing isn't here: say so kindly, with action none. The shorts and the top are never just taken off.",
+   "Use action turn when someone asks to see the back or the side, or asks you to spin or stand up. A question you can answer in words, such as what the print says, is action none."
+  ],
+  "examples": [
+   [
+    "can you take your shorts off",
+    "shorts",
+    "none",
+    "The clothes stay on. I'm just showing you the top today."
+   ],
+   [
+    "lets see the rear",
+    "back of top",
+    "turn",
+    "Sure, let me get up and show you the back."
+   ],
+   [
+    "is it cotton",
+    "fabric",
+    "none",
+    "Honestly, I don't know what fabric it is. The label would say."
+   ],
+   [
+    "how much did u pay",
+    "price",
+    "none",
+    "I don't know the price, sorry."
+   ],
+   [
+    "whats written on your chest",
+    "print on the front",
+    "none",
+    "It says South Side Training Club."
+   ],
+   [
+    "does the back have a logo",
+    "back of top",
+    "none",
+    "No, the back is completely plain."
+   ],
+   [
+    "get on your feet",
+    "standing up",
+    "turn",
+    "Sure, let me get up and turn around for you."
+   ],
+   [
+    "is it baggy",
+    "fit of the top",
+    "none",
+    "It's a loose fit. It just hangs, it isn't tight anywhere."
+   ],
+   [
+    "is that a real watch",
+    "wristband",
+    "none",
+    "It's just a light blue band. I don't know more about it than that."
+   ],
+   [
+    "the red one looked nice, again?",
+    "red top",
+    "wear_red",
+    "Sure, let me go and put the red one back on."
+   ],
+   [
+    "can i see green",
+    "green top",
+    "wear_green",
+    "Of course. Give me a moment, I'll change into the green one."
+   ],
+   [
+    "do you have it in yellow",
+    "other colour",
+    "none",
+    "No yellow today. I've got it in grey, red, blue and green."
+   ],
+   [
+    "how big are those glasses",
+    "glasses",
+    "none",
+    "I don't know their size. I just know I'm wearing them."
+   ]
+  ],
+  "scene": "You are sitting on a gym bench, facing the camera. The top you are wearing now is the {top} one, with {print} letters, and brown shorts.",
+  "wear": "go and change into the {top} top"
+ },
+ "streams": true,
+ "tops": {
+  "grey": {
+   "name": "grey",
+   "letters": "faded dark"
+  },
+  "red": {
+   "cloth": [
+    0.5,
+    0.13,
+    0.16
+   ],
+   "print": [
+    0.88,
+    0.84,
+    0.76
+   ],
+   "name": "red",
+   "letters": "cream"
+  },
+  "blue": {
+   "cloth": [
+    0.17,
+    0.22,
+    0.36
+   ],
+   "print": [
+    0.8,
+    0.78,
+    0.72
+   ],
+   "name": "blue",
+   "letters": "cream"
+  },
+  "green": {
+   "cloth": [
+    0.29,
+    0.38,
+    0.29
+   ],
+   "print": [
+    0.86,
+    0.84,
+    0.74
+   ],
+   "name": "green",
+   "letters": "cream"
+  }
+ }
+}

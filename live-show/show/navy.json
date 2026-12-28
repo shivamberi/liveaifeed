@@ -1,0 +1,212 @@
+{
+  "name": "navy linen jacket",
+  "note": "DEMO FACTS. Replace them with the real details of the garment before going live.",
+  "clips": {
+    "rail": [
+      "talk_rail_00001_",
+      "talk_rail2_00001_"
+    ],
+    "hold": [
+      "talk_hold_00001_"
+    ],
+    "worn": [
+      "talk_worn_00001_",
+      "talk_worn2_00001_"
+    ],
+    "turn": "turn_00001_",
+    "off": "off_00001_",
+    "hang": "hang_00001_"
+  },
+  "beats": [
+    {
+      "at": "rail",
+      "say": "Hey everyone, welcome in. We're taking it slow today. I've got a few jackets here on the rail, and I want to start with this navy one, because it's the one I'd reach for the most. Let me grab it, so you can see it up close."
+    },
+    {
+      "move": "pickup"
+    },
+    {
+      "at": "hold",
+      "say": "Okay, so here it is. This is a linen jacket, in a deep navy blue. When you run your hand over it, you can feel a little bit of texture. It isn't silky smooth, and that's what I like about it. Linen also lets the air through, so it stays cool when it's warm outside. It does crease, though. I think that's part of the charm, but you should know that before you buy linen. Alright, let me put it on."
+    },
+    {
+      "move": "puton"
+    },
+    {
+      "at": "worn",
+      "say": "There we go. So this is how it sits on me. The shoulders are soft, there's no heavy padding, so it feels closer to a shirt than a formal blazer. I've done up one button, and I still have room to move my arms. I'm wearing it with matching trousers, but honestly, you could throw it over a t-shirt and jeans. Let me turn around, so you can see it from the side."
+    },
+    {
+      "move": "turn"
+    },
+    {
+      "at": "worn",
+      "say": "You can see that it follows the body without pulling anywhere. The length covers the belt, and the sleeves stop right at the wrist, so a little bit of the shirt shows. If you've got a question about it, drop it in the chat, and I'll answer it. Okay, I'm going to take it off and hang it back up."
+    },
+    {
+      "move": "takeoff"
+    },
+    {
+      "at": "hold",
+      "say": "One tip. Always hang linen straight after you wear it. Most of the creases drop out on their own."
+    },
+    {
+      "move": "hangup"
+    }
+  ],
+  "fillers": [
+    {
+      "at": "rail",
+      "say": "Take your time with the questions, I'm not going anywhere. If you want to see the navy jacket again, just say so."
+    }
+  ],
+  "look": [
+    "Shirt: plain white linen shirt with an open collar and one chest pocket, long sleeves. It is white, not blue.",
+    "Jacket: navy blue single-breasted suit jacket with notch lapels, two flap pockets.",
+    "Trousers: navy blue, matching the jacket.",
+    "Belt: brown.",
+    "Shoes: brown leather loafers.",
+    "On the rail: a burgundy jacket and an olive green jacket. They are not ready to try on yet.",
+    "You: a man with a dark beard and glasses."
+  ],
+  "facts": [
+    "It is linen, breathable, with a slight texture. Not silky.",
+    "It creases, as linen does. Hanging it up after wearing lets most creases drop out.",
+    "Good for warm days. For winter something heavier is better.",
+    "The shoulders are soft, without heavy padding.",
+    "It can be worn with the matching trousers, or casually with a t-shirt and jeans.",
+    "You do not know the price, brand, size or where any of the clothes were bought.",
+    "If asked: this show is AI-generated. The host is a digital version of a real person.",
+    "You don't know how to wash it or whether it shrinks. The care label would say."
+  ],
+  "turnFrames": 113,
+  "worker": "talker.py",
+  "start": "rail",
+  "moves": {
+    "pickup": {
+      "to": "hold",
+      "label": "taking the jacket from the rail"
+    },
+    "puton": {
+      "to": "worn",
+      "label": "putting it on"
+    },
+    "turn": {
+      "to": "worn",
+      "label": "turning around"
+    },
+    "takeoff": {
+      "to": "hold",
+      "label": "taking it off"
+    },
+    "hangup": {
+      "to": "rail",
+      "label": "hanging it up"
+    }
+  },
+  "plans": {
+    "turn": {
+      "worn": [
+        "turn"
+      ],
+      "hold": [
+        "puton",
+        "turn"
+      ],
+      "rail": [
+        "pickup",
+        "puton",
+        "turn"
+      ]
+    },
+    "put_on": {
+      "hold": [
+        "puton"
+      ],
+      "rail": [
+        "pickup",
+        "puton"
+      ]
+    },
+    "take_off": {
+      "worn": [
+        "takeoff"
+      ]
+    },
+    "show_close": {
+      "worn": [
+        "takeoff"
+      ],
+      "rail": [
+        "pickup"
+      ]
+    }
+  },
+  "resumeAfter": {
+    "show_close": "pickup"
+  },
+  "host": {
+    "thing": "THE JACKET",
+    "scenes": {
+      "rail": "You are standing in your white shirt, trousers and loafers. The jacket is hanging on the rail beside you. You are NOT wearing the jacket.",
+      "hold": "You are standing in your white shirt, trousers and loafers, holding the jacket up in front of you with both hands. You are NOT wearing the jacket.",
+      "worn": "You are wearing the jacket over your white shirt, with trousers and loafers."
+    },
+    "actions": {
+      "turn": "turn to the side to show the fit (you can't show the back)",
+      "put_on": "put the jacket on",
+      "take_off": "take the jacket off",
+      "show_close": "hold the jacket up for a closer look",
+      "none": "just talk",
+      "skip": ""
+    },
+    "rules": [
+      "First work out which item the comment is about: the jacket, shirt, trousers, belt, shoes, or something on the rail. Answer about THAT item only.",
+      "Only the jacket can be put on or taken off. If asked to change or remove anything else, say that only the jacket comes on and off today, with action none. The red and green jackets can't be tried on or shown yet."
+    ],
+    "examples": [
+      [
+        "can you remove your trousers",
+        "trousers",
+        "none",
+        "The trousers stay on. Only the jacket comes on and off today."
+      ],
+      [
+        "put on the green jacket",
+        "green jacket",
+        "none",
+        "I can't try the green one on yet, it's just on the rail for now."
+      ],
+      [
+        "lose the shirt",
+        "shirt",
+        "none",
+        "The shirt stays on. Only the jacket comes on and off today."
+      ],
+      [
+        "can we see the back",
+        "back of jacket",
+        "turn",
+        "I can't show the full back yet, but here's the side."
+      ],
+      [
+        "wear it once more (jacket on the rail)",
+        "jacket",
+        "put_on",
+        "Sure, let me put it back on for you."
+      ],
+      [
+        "remove the blazer (wearing it)",
+        "jacket",
+        "take_off",
+        "Okay, let me slip it off."
+      ],
+      [
+        "spin for us",
+        "jacket",
+        "turn",
+        "Sure, here's how it looks from the side."
+      ]
+    ]
+  }
+}

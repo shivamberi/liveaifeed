@@ -1,0 +1,20 @@
+# Your own face, voice and rendered clips stay on your computer
+media/
+clips/
+voice/
+library.json
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.mov
+*.wav
+*.log
+*.err
+*.tmp
+.venv/
+venv/
+node_modules/
+models/
+vendor/
+__pycache__/

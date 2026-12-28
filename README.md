@@ -2,6 +2,11 @@
 
 live ai feed
 
+## Live try-on show
+
+[`live-show/`](live-show/) is a nonstop, AI-generated show: a digital version of its owner talks about clothes, changes between them,
+turns around, and answers typed comments out loud. It runs on one PC with an 8 GB GPU. See its [README](live-show/README.md).
+
 ## Local video try-on on an 8 GB GPU
 
 Scripts for trying clothes on yourself in photos and videos, entirely on your own Windows PC.

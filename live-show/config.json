@@ -1,0 +1,21 @@
+{
+  "port": 8200,
+  "comfy": "C:/path/to/ComfyUI_windows_portable",
+  "python": "C:/path/to/WearAct/.venv/Scripts/python.exe",
+  "photo": "me.png",
+  "mask": "me_mask.png",
+  "crop": {
+    "x": 81,
+    "y": 0,
+    "width": 669,
+    "height": 1216
+  },
+  "person": "A person",
+  "startLook": "navy-suit",
+  "maxQueue": 8,
+  "answers": {
+    "exe": "C:/llama/llama-server.exe",
+    "model": "models/answers/Qwen3-4B-Q4_K_M.gguf",
+    "port": 8201
+  }
+}

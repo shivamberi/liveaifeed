@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Live feed</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4f2ee; --panel: #fff; --ink: #1c2330; --soft: #5d6675; --line: #d9d6cf; --accent: #24407a; --on: #fff }
+  @media (prefers-color-scheme: dark) { :root { --bg: #12151b; --panel: #1b2029; --ink: #e9ecf2; --soft: #9aa4b5; --line: #303744; --accent: #8fb0f5; --on: #10141b } }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif }
+  main { display: grid; grid-template-columns: auto minmax(300px, 460px); gap: 24px; justify-content: center; padding: 20px; height: 100vh }
+  #stage { position: relative; height: calc(100vh - 40px); aspect-ratio: 480 / 832; background: #000; border-radius: 10px; overflow: hidden }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  #tag { position: absolute; z-index: 5; top: 12px; left: 12px; font-size: 13px; font-weight: 600; color: #fff; background: rgb(0 0 0 / .55); padding: 3px 9px; border-radius: 6px }
+  aside { display: flex; flex-direction: column; gap: 14px; min-height: 0 }
+  h1 { font-size: 20px; margin: 0 } h2 { font-size: 14px; margin: 0 0 6px; color: var(--soft); font-weight: 600 }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 0 } dt { color: var(--soft) } dd { margin: 0 }
+  #chat { flex: 1; min-height: 120px; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px }
+  #chat p { margin: 0; overflow-wrap: anywhere } #chat .reply { color: var(--accent); padding-left: 14px }
+  #chat:empty::before { content: "No comments yet. Try “wave” or “show it in green”."; color: var(--soft) }
+  form { display: flex; gap: 8px } input[type=text] { flex: 1; min-width: 0 }
+  input[type=text], button { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit }
+  button { cursor: pointer } form button { background: var(--accent); color: var(--on); border-color: transparent; font-weight: 600 }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+  #quick { display: flex; flex-wrap: wrap; gap: 6px } #quick button { padding: 5px 11px; font-size: 14px }
+  progress { width: 100%; height: 8px; accent-color: var(--accent) } label { display: block }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); height: auto } #stage { height: auto; width: min(100%, 420px); margin: auto } #chat { max-height: 320px } }
+</style></head>
+<body><main>
+  <div id="stage"><div id="tag">AI-generated</div></div>
+  <aside>
+    <h1>Live feed</h1>
+    <dl><dt>Wearing</dt><dd id="look"></dd><dt>Playing</dt><dd id="playing"></dd><dt>Up next</dt><dd id="next"></dd></dl>
+    <div><h2>Rendering</h2><div id="job"></div><progress id="bar" max="1" value="0" aria-label="Render progress"></progress></div>
+    <div id="chat" role="log" aria-label="Comments"></div>
+    <div id="quick"></div>
+    <form id="form"><input type="text" id="text" maxlength="200" autocomplete="off" placeholder="Type a pretend comment" aria-label="Comment"><button>Send</button></form>
+    <div><label><input type="checkbox" id="rendering"> Render new requests (uses the GPU)</label>
+    <label><input type="checkbox" id="grow"> Keep adding movements when idle</label></div>
+  </aside>
+</main>
+<script type="module">
+  import { startPlayer } from '/player.js';
+  const $ = id => document.getElementById(id), post = (p, d) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+  let S = null, seen = '';
+  const el = (t, text, cls) => Object.assign(document.createElement(t), { textContent: text, className: cls ?? '' });
+  startPlayer($('stage'), s => {
+    S = s;
+    $('look').textContent = s.look; $('playing').textContent = s.playing ?? ''; $('next').textContent = s.upNext.join(', ') || 'standing';
+    $('rendering').checked = s.rendering; $('grow').checked = s.grow; tick();
+    const key = JSON.stringify(s.log);
+    if (key !== seen) { seen = key; $('chat').replaceChildren(...s.log.map(c => { const d = el('div', ''); d.append(el('p', `${c.user}: ${c.text}`)); if (c.reply) d.append(el('p', c.reply, 'reply')); return d; })); $('chat').scrollTop = 1e9; }
+  });
+  function tick() {
+    if (!S) return;
+    const j = S.job, gone = j ? (Date.now() - j.since) / 1000 : 0, more = S.jobs.length ? `, ${S.jobs.length} waiting` : '';
+    $('job').textContent = j ? `${j.label}: ${gone < j.secs ? `about ${Math.ceil(j.secs - gone)} s left` : 'finishing'}${more}` : S.rendering ? 'Nothing in the queue' : `Paused${more}`;
+    $('bar').value = j ? Math.min(gone / j.secs, 0.98) : 0;
+  }
+  setInterval(tick, 1000);
+  $('form').onsubmit = e => { e.preventDefault(); const t = $('text').value.trim(); if (t) post('/comment', { user: 'you', text: t }); $('text').value = ''; };
+  for (const t of ['wave', 'turn around', 'show it in green', 'black leather jacket']) { const b = el('button', t); b.type = 'button'; b.onclick = () => post('/comment', { user: 'you', text: t }); $('quick').append(b); }
+  for (const k of ['rendering', 'grow']) $(k).onchange = e => post('/settings', { [k]: e.target.checked });
+</script></body></html>
