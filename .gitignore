@@ -1,0 +1,13 @@
+# Keep personal media and model files out of the repo
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mp4
+*.mov
+*.webm
+*.safetensors
+*.pth
+*.pt
+*.latent
+__pycache__/
