@@ -86,3 +86,18 @@ face and voice you need your own video at `media/filmed/me.mp4`, a voice sample 
 - For the older jacket show only: [MuseTalk](https://github.com/TMElyralab/MuseTalk) and ComfyUI
 
 The frame numbers, joins, print position and outline points in `show/gym.json` belong to one particular video and must be redone for another.
+
+## Dressing on camera (work in progress)
+
+`layer/` puts an open-front layer (a zip hoodie) on and off in view, one arm at a time. It is an experiment and not part of the running show yet.
+
+1. `dress.mjs` makes the key pictures with FLUX.2 Klein, through ComfyUI.
+2. `real.py` puts the real head, print and room back into them.
+3. `half.py` makes the one-arm-in picture that stops the video model from cheating.
+4. `fill.mjs` makes the movement between two pictures with Wan 2.2 5B (needs `comfyui-addon/`).
+5. `finish.py` steadies the colour and joins the parts.
+6. `facefix.py` redraws the face with new words.
+
+Set `COMFYUI` to your ComfyUI folder (the one holding `input` and `output`). The Python scripts take a working folder as their first argument.
+
+Known problems: putting on is taking off played backwards, so it does not look right yet, and the face still looks stiff.
